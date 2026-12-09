@@ -1,0 +1,2 @@
+# Only classify_with_claude.py needs a package; every other script uses the Python standard library.
+anthropic

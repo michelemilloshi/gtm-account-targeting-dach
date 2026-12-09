@@ -72,6 +72,10 @@ class Wikidata(unittest.TestCase):
 
 
 class Routing(unittest.TestCase):
+    def test_region_is_shown_in_its_german_spelling(self):
+        self.assertEqual(build_accounts.pretty_region("Nordrhein_Westfalen"), "Nordrhein-Westfalen")
+        self.assertEqual(build_accounts.pretty_region("Baden_Wuerttemberg"), "Baden-Württemberg")
+
     def test_region_spellings_from_the_api(self):
         south = "BDR DACH South (placeholder)"
         self.assertEqual(build_accounts.owner_for("Baden_Wuerttemberg"), south)

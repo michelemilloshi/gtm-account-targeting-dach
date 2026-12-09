@@ -1,8 +1,33 @@
 # Account targeting and CRM hygiene for revel8 (prototype)
 
+[![tests](https://github.com/michelemilloshi/gtm-account-targeting-dach/actions/workflows/tests.yml/badge.svg)](https://github.com/michelemilloshi/gtm-account-targeting-dach/actions/workflows/tests.yml)
+
 A go-to-market workflow I built in Claude Code on 6 December 2026, as a work sample for the Applied AI Intern – Go-to-Market role. It covers four tasks from the job posting: **smarter account targeting**, **group structure mapping**, **routing with a morning list for each BDR**, and **pipeline hygiene**.
 
 The idea: a German company that hires an information security officer (ISB), an ISMS manager or a NIS2 lead is working on security right now. Employee awareness is part of that job, so these companies are the right accounts for revel8 this month.
+
+## The output in 30 seconds
+
+From 1,534 public job postings to 18 accounts, 6 of them in tier A ([accounts_dach.csv](accounts_dach.csv)):
+
+| Account | Region | Signal (public job posting) | Published |
+|---|---|---|---|
+| Freitag Gruppe | Bayern | Informationssicherheitsbeauftragter (ISB), IT Security & ISMS | 2026-12-04 |
+| Vaillant | Nordrhein-Westfalen | Group ISMS Manager | 2026-12-01 |
+| FENECON | Bayern | Informationssicherheitsbeauftragter (ISB) | 2026-09-28 |
+| Knorr-Bremse | Bayern | Security Architect & Program Office Lead | 2026-11-06 |
+| Pharmatechnik | Bayern | Informationssicherheitsbeauftragter | 2026-11-26 |
+| Telair International | Bayern | Cyber Security Engineer | 2026-11-23 |
+
+Each BDR gets a card like this one in [morning_list.md](morning_list.md):
+
+> **1. Freitag Gruppe** (tier A, Parsberg, Oberpfalz)  
+> Signal: Informationssicherheitsbeauftragter (ISB) (m/w/d) - IT Security & ISMS, published 2026-12-04  
+> Why: "Teil der Freitag Gruppe", "über 3000 Mitarbeitern"; ISMS, ISO 27001, NIS2, awareness. Same posting as Ing. Ludwig Freitag Elektro: one account  
+> Ask: When the new ISB starts, which awareness measures for employees are already running, and which are planned for 2027? Is NIS2 one of the drivers?  
+> Next: Today: research the contact, call, then send the first message
+
+The CRM check reads a deals export and lists what needs attention ([crm_issues_demo.csv](crm_issues_demo.csv), demo data).
 
 ## How it works
 
@@ -37,9 +62,9 @@ python ba_scan.py ba_signals.csv --days 30 --details 60
 python classify_with_claude.py ba_signals.csv claude_review.csv --top 45   # needs an Anthropic API key
 python build_accounts.py ba_signals.csv claude_review.csv accounts_dach.csv
 python crm_check.py crm_demo_hubspot.csv --today 2026-12-06
-python -m unittest discover tests                                          # 13 offline tests
+python -m unittest discover tests                                          # 14 offline tests
 ```
-Python 3 standard library, except `classify_with_claude.py` (needs `pip install anthropic`).
+Python 3 standard library, except `classify_with_claude.py` (`pip install -r requirements.txt`). The tests run on GitHub Actions at every push.
 
 ## Results on 6 December 2026
 - **Signals:** 1,534 postings, 346 employers left after removing 85 staffing agencies, 110 security vendors or consultancies, student roles and non-security titles.

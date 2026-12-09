@@ -28,6 +28,14 @@ def owner_for(region):
     return TERRITORIES.get(key, DEFAULT_OWNER)
 
 
+def pretty_region(region):
+    """'Nordrhein_Westfalen' -> 'Nordrhein-Westfalen', 'Baden_Wuerttemberg' -> 'Baden-Württemberg'."""
+    name = region.replace("_", "-")
+    for plain, umlaut in (("Wuerttemberg", "Württemberg"), ("Thueringen", "Thüringen")):
+        name = name.replace(plain, umlaut)
+    return name
+
+
 def lookup_names(acc):
     """Names to try on Wikidata: the entity without legal form, then the group. Never a single loose word."""
     names = []
@@ -113,7 +121,7 @@ def main(signals, review, out):
         name = a["account"] if len(a["entities"]) > 1 else a["entities"][0]
         rows.append({"tier": tier, "score": score, "account": name, "group_in_posting": a["account"] if a["account"] != name else "",
                      "entities": "; ".join(a["entities"]), "owner": owner_for(a["region"]),
-                     "city": a["city"], "region": a["region"], "signal_title": a["signal_title"],
+                     "city": a["city"], "region": pretty_region(a["region"]), "signal_title": a["signal_title"],
                      "first_published": a["first_published"], "source_url": a["source_url"],
                      "claude_reason": a["claude_reason"], "topics_in_text": a["topics_in_text"],
                      "headcount_in_text": a["headcount_in_text"],
