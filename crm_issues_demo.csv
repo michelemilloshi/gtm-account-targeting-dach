@@ -1,0 +1,12 @@
+deal_id,company,issue,detail
+D-001,Example Logistics GmbH,duplicate,same domain as D-002
+D-002,Example Logistics,duplicate,same domain as D-001
+D-004,Alpenwerk SE,duplicate,same domain as D-006
+D-006,Alpenwerk,duplicate,same domain as D-004
+D-002,Example Logistics,no next step,open deal without a next step
+D-002,Example Logistics,stale,no activity for 65 days (stage: Discovery)
+D-002,Example Logistics,no amount,"amount missing, pipeline value is understated"
+D-003,Musterbank AG,overdue next step,'Follow-up call' was due 2026-11-20 (16 days ago)
+D-003,Musterbank AG,stale,no activity for 31 days (stage: Proposal sent)
+D-004,Alpenwerk SE,no owner,nobody owns this deal
+D-005,Nordhafen Retail GmbH,stale,no activity for 82 days (stage: Negotiation)

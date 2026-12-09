@@ -1,0 +1,8 @@
+deal_id,company,domain,owner,stage,amount_eur,last_activity,next_step,next_step_date
+D-001,Example Logistics GmbH,example-logistics.de,Anna,Demo booked,18000,2026-11-28,Demo with IT lead,2026-12-10
+D-002,Example Logistics,www.example-logistics.de,Ben,Discovery,,2026-10-02,,
+D-003,Musterbank AG,musterbank.example,Anna,Proposal sent,42000,2026-11-05,Follow-up call,2026-11-20
+D-004,Alpenwerk SE,alpenwerk.example,,Discovery,9000,2026-12-01,Send case study,2026-12-08
+D-005,Nordhafen Retail GmbH,nordhafen.example,Ben,Negotiation,25000,2026-09-15,Legal review,2026-12-15
+D-006,Alpenwerk,alpenwerk.example,Clara,Closed lost,12000,2026-07-01,,
+D-007,Isarblick Insurance AG,isarblick.example,Clara,Discovery,15000,2026-12-03,Intro call,2026-12-09
